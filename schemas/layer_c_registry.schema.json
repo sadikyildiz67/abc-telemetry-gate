@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LayerCRuleRegistry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "updated_at",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "override_id",
+          "locale_tag",
+          "status",
+          "ttl_days",
+          "expires_at",
+          "metrics",
+          "action_hint"
+        ],
+        "properties": {
+          "override_id": {
+            "type": "string"
+          },
+          "locale_tag": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CANDIDATE",
+              "ACTIVE",
+              "DEPRECATED",
+              "PROMOTED_TO_B"
+            ]
+          },
+          "ttl_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "metrics": {
+            "type": "object",
+            "required": [
+              "hit_count",
+              "fallback_nl_count",
+              "fallback_nl_rate",
+              "distinct_locales_matched"
+            ],
+            "properties": {
+              "hit_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fallback_nl_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fallback_nl_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "distinct_locales_matched": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "action_hint": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

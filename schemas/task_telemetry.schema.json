@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ABCProtocolTaskTelemetry",
+  "type": "object",
+  "required": [
+    "run_id",
+    "task_id",
+    "mode",
+    "timestamp",
+    "status",
+    "tokens",
+    "retries",
+    "layers",
+    "latency_ms"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "baseline_nl",
+        "abc_hybrid"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "ESCALATE_HUMAN",
+        "FAIL_BUDGET"
+      ]
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "initial_input",
+        "initial_output",
+        "retry_total",
+        "task_total"
+      ],
+      "properties": {
+        "initial_input": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_output": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "retries": {
+      "type": "object",
+      "required": [
+        "count",
+        "reasons"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "SCHEMA_ERR",
+              "OUT_OF_RANGE",
+              "STALE_STATE_VER",
+              "AMBIGUOUS_INTENT",
+              "CULTURAL_OVERRIDE_MISS"
+            ]
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "required": [
+        "layer_a_hits",
+        "layer_b_refs",
+        "layer_c_triggered"
+      ],
+      "properties": {
+        "layer_a_hits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "layer_b_refs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "layer_c_triggered": {
+          "type": "boolean"
+        },
+        "layer_c_meta": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "locale_tag": {
+              "type": "string"
+            },
+            "override_id": {
+              "type": "string"
+            },
+            "fallback_nl_used": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "latency_ms": {
+      "type": "object",
+      "required": [
+        "total",
+        "verifier_ms"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verifier_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
