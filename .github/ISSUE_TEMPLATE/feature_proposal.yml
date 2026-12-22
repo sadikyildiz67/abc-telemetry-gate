@@ -1,0 +1,38 @@
+name: Feature or Schema Proposal
+description: Propose a new metric, Layer A/B/C schema extension, or CI/CD gate rule
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an improvement to the A-B-C protocol model, CLI metrics, or GitHub Actions quality gate.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Proposal area
+      options:
+        - Layer A / B / C Schema Design
+        - Token & Latency Benchmarking Metrics
+        - Layer C TTL / Fallback / Promotion Rules
+        - CI/CD Thresholds & Reporting
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What real-world multi-agent workflow or telemetry gap does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: Describe the expected CLI flag, schema field, or CI output format.
+    validations:
+      required: true
