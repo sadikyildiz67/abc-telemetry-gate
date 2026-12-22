@@ -1,5 +1,10 @@
 # A-B-C Telemetry Gate
 
+[![ABC Telemetry Gate](https://github.com/sadikyildiz67/abc-telemetry-gate/actions/workflows/abc-gate.yml/badge.svg)](https://github.com/sadikyildiz67/abc-telemetry-gate/actions/workflows/abc-gate.yml)
+[![Release](https://img.shields.io/github/v/release/sadikyildiz67/abc-telemetry-gate)](https://github.com/sadikyildiz67/abc-telemetry-gate/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+
 Lightweight, zero-dependency Python CLI and CI/CD quality gate for multi-agent communication protocols.
 
 **A-B-C Telemetry Gate** compares raw natural-language agent pipelines (`baseline_nl`) against structured hybrid protocols (`abc_hybrid`), validates JSONL task telemetry, isolates corrupted rows into a quarantine log, audits regional/cultural override rules (Layer C), and emits machine-readable CI/CD gate reports.
