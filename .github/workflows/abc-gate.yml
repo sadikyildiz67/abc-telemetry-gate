@@ -1,0 +1,97 @@
+name: ABC Telemetry Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    paths:
+      - "examples/**"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+  workflow_dispatch:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Run A-B-C telemetry gate
+        run: |
+          python src/abc_telemetry_cli.py examples/telemetry.jsonl \
+            --registry examples/layer_c_registry.json \
+            --quarantine artifacts/quarantine.jsonl \
+            --report-json artifacts/gate_report.json \
+            --top 5 \
+            --min-pass 90.0 \
+            --min-savings 0.0 \
+            --max-fallback 60.0 \
+            --max-quarantine 5.0 \
+            --min-samples 10
+
+      - name: Publish gate summary to Step Summary
+        if: always()
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import json
+          import os
+          from pathlib import Path
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          report_file = Path("artifacts/gate_report.json")
+          if not summary_path or not report_file.exists():
+              raise SystemExit(0)
+
+          data = json.loads(report_file.read_text(encoding="utf-8"))
+          metrics = data.get("metrics", {})
+          status_badge = "PASS" if data.get("gate_passed") else "FAIL"
+
+          lines = [
+              f"## A-B-C Telemetry Gate: `{status_badge}` (exit `{data.get('exit_code')}`)",
+              "",
+              "| Metric | Value |",
+              "| :--- | ---: |",
+              f"| Hybrid Tasks | {metrics.get('hybrid_tasks', 0)} |",
+              f"| Pass Rate (%) | {metrics.get('pass_rate_pct', 0.0):.1f} |",
+              f"| Fallback NL (%) | {metrics.get('fallback_nl_rate_pct', 0.0):.1f} |",
+              f"| Paired Savings (%) | {metrics.get('paired_savings_pct') or 0.0:.1f} |",
+              f"| Quarantined Lines | {metrics.get('quarantined_lines', 0)} |",
+              f"| Quarantine Rate (%) | {metrics.get('quarantine_rate_pct', 0.0):.1f} |",
+          ]
+
+          warnings = data.get("warnings") or []
+          violations = data.get("violations") or []
+          if warnings:
+              lines += ["", "### Warnings"] + [f"- {w}" for w in warnings]
+          if violations:
+              lines += ["", "### Violations"] + [f"- {v}" for v in violations]
+
+          with open(summary_path, "a", encoding="utf-8") as sf:
+              sf.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Upload telemetry reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-telemetry-gate-report
+          path: |
+            artifacts/gate_report.json
+            artifacts/quarantine.jsonl
+          if-no-files-found: ignore
