@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a CLI error, schema validation bug, or CI/CD gate issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **A-B-C Telemetry Gate**. Please share enough detail to reproduce it cleanly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the unexpected behavior and what you expected instead.
+      placeholder: e.g. Quarantine isolation skipped a malformed JSONL line...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - CLI (`src/abc_telemetry_cli.py`)
+        - JSON Schema / Validation
+        - Quarantine log (`quarantine.jsonl`)
+        - Layer C Registry Audit
+        - GitHub Actions CI Gate (`abc-gate.yml`)
+        - Documentation / Examples
+    validations:
+      required: true
+
+  - type: input
+    id: exit_code
+    attributes:
+      label: Exit code & Python version
+      placeholder: e.g. Exit code 2, Python 3.11.8 (macOS / Linux / GitHub Actions)
+    validations:
+      required: false
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command & minimal reproduction
+      description: Paste the CLI command, sample JSONL snippet (anonymized), or error traceback.
+      render: shell
+    validations:
+      required: true
