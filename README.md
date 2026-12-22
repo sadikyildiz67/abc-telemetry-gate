@@ -99,5 +99,6 @@ Contact: [07sadikyildiz@gmail.com](mailto:07sadikyildiz@gmail.com) | [LinkedIn](
 
 If this toolkit reduces your agent token bill or prevents regressions in CI:
 
-- GitHub Sponsors: [github.com/sponsors/sadikyildiz67](https://github.com/sponsors/sadikyildiz67)
-- Commercial licensing & early access inquiries: [07sadikyildiz@gmail.com](mailto:07sadikyildiz@gmail.com)
+- **Star & Share:** Starring the repository helps other engineering teams discover the tool.
+- **Feedback & Issues:** Open a GitHub Issue for bug reports, schema proposals, or feature requests.
+- **Commercial licensing, pilot audits & sponsorships:** [07sadikyildiz@gmail.com](mailto:07sadikyildiz@gmail.com) | [LinkedIn](https://www.linkedin.com/in/sadikyildiz67/)
